@@ -32,17 +32,7 @@ A simple text chat assistant with a green Matrix-style interface. No voice, no b
 | `/site` | Open our website |
 | `/help` | Show all commands |
 
-## Deploy
-Drag the project folder into Netlify. To run it locally:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000
-
-## Privacy
-Your key and chats are stored in your browser's local storage. Messages are sent directly from your browser to the provider you choose. Do not save your key on a shared computer.
+https://ultronaifla.netlify.app UltronAI
 
 ## Website
 https://fleyai.base44.app/
