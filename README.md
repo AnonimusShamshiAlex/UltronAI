@@ -9,6 +9,14 @@ Sign in and press Create API Key.
 Copy the key and paste it below.
 Create key https://console.groq.com/keys
 
+Which APIs do we support?
+
+Ultron AI works with your own API key from:
+
+Groq (gsk_…), you can create one at https://console.groq.com/keys
+OpenRouter (sk-or-…)
+OpenAI (sk-…)
+
 UltronAI It talks with you and controls your computer and phone: opens sites and apps, creates files, 
 presentations and code, works with the printer, shuts down and boots the PC. One phrase and it is done.
 
