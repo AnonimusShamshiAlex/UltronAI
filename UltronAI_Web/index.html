@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ultron AI</title><link rel="icon" href="icons/favicon.svg"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#020c06;--side:rgba(4,23,12,.94);--card:rgba(6,31,17,.92);--fg:#c8ffe0;--mut:#4f9a6e;--ac:#00ff78}
+*{box-sizing:border-box}html{background:#020c06}html,body{height:100%;margin:0}
+body{display:flex;color:var(--fg);font:15px/1.6 ui-monospace,Consolas,monospace}
+button,textarea,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid #14703c;border-radius:10px;padding:8px 12px}
+button{cursor:pointer}a{color:var(--ac)}:focus-visible{outline:2px solid var(--ac)}
+aside{width:250px;background:var(--side);padding:12px;display:flex;flex-direction:column;gap:8px}
+#list{flex:1;overflow:auto}#list button{display:block;width:100%;text-align:left;background:none;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .on{background:var(--card)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+header b{color:var(--ac);text-shadow:0 0 12px var(--ac)}
+#msgs{flex:1;overflow:auto;padding:16px}.m{max-width:760px;margin:0 auto 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:var(--card);border-radius:16px;padding:10px 16px;width:fit-content;margin-right:max(0px,calc(50% - 380px))}
+pre{background:#010803;padding:12px;border-radius:10px;overflow-x:auto;white-space:pre}
+.empty{text-align:center;margin-top:22vh;color:var(--mut)}
+footer{display:flex;gap:8px;width:100%;max-width:792px;margin:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+textarea{flex:1;resize:none}.go{background:var(--ac);color:#001a0a;border:0}
+dialog{background:var(--side);color:var(--fg);border:1px solid var(--ac);border-radius:16px;max-width:420px;width:92%}
+dialog input,dialog select{width:100%;margin:6px 0}
+@media(max-width:700px){aside{display:none}aside.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:2}}
+@media(min-width:701px){#menu{display:none}}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.3;z-index:-1;pointer-events:none}
+[aria-pressed=true]{background:var(--ac);color:#001a0a}header{gap:8px;flex-wrap:wrap}
+#langs{position:fixed;z-index:3;top:calc(8px + env(safe-area-inset-top));right:12px}header{padding-right:130px}
+</style></head><body><canvas id="rain" aria-hidden="true"></canvas>
+<aside id="side"><button id="new" data-t="new">+ Новый чат</button><div id="list"></div><button id="keyb" data-t="key">API-ключ</button><a href="https://fleyai.base44.app/" target="_blank" rel="noopener" data-t="site">Наш сайт</a></aside>
+<main><header><button id="menu" aria-label="Меню">☰</button><b>Ultron AI</b><a href="https://fleyai.base44.app/" target="_blank" rel="noopener" data-t="site">Наш сайт</a><span id="langs"><button data-lang="ru">RU</button> <button data-lang="en">EN</button></span></header>
+<div id="msgs"></div>
+<footer><textarea id="inp" rows="1" placeholder="Напишите сообщение или /help"></textarea><button class="go" id="send" data-t="send">Отправить</button></footer></main>
+<dialog id="dlg"><h3 data-t="welcome">Добро пожаловать в Ultron AI</h3>
+<ol><li data-t="s1">Нажмите «Создать ключ».</li><li data-t="s2">Войдите и нажмите Create API Key.</li><li data-t="s3">Скопируйте ключ и вставьте ниже.</li></ol>
+<p><a href="https://console.groq.com/keys" target="_blank" rel="noopener" data-t="make">Создать ключ</a></p>
+<select id="prov"><option value="groq">Groq (gsk_…)</option><option value="openrouter">OpenRouter (sk-or-…)</option><option value="openai">OpenAI (sk-…)</option></select>
+<input id="key" type="password" placeholder="Вставьте ключ" autocomplete="off">
+<button class="go" id="save" data-t="save">Сохранить</button> <button id="close" data-t="close">Закрыть</button></dialog>
+<script src="lang.js"></script><script src="app.js"></script><script src="rain.js"></script></body></html>
